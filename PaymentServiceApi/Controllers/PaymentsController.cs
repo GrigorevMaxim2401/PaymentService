@@ -1,10 +1,13 @@
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using PaymentService.DataAccess.Models;
 using PaymentServiceApi.UseCases;
 
 namespace PaymentServiceApi.Controllers
 {
+    /// <summary>
+    /// Контроллер для работы с платежами
+    /// </summary>
     [ApiController]
     [Route("payments")]
     public class PaymentsController : ControllerBase
@@ -16,21 +19,35 @@ namespace PaymentServiceApi.Controllers
             _mediator = mediator;
         }
 
+        /// <summary>
+        /// Создать или обновить платёж
+        /// </summary>
         [HttpPost]
-        public async Task<ActionResult<Payment>> UpdateStatus([FromBody] UpdatePaymentStatusCommand command)
+        public async Task<Payment> UpdateStatus([FromBody] UpdatePaymentStatusCommand command)
         {
-            var payment = await _mediator.Send(command);
-            return Ok(payment);
+            // Проверка на null
+            if (command == null)
+                throw new ArgumentNullException(nameof(command), "Тело запроса не должно быть пустым.");
+
+            // Простая валидация
+            if (command.Id <= 0)
+                throw new ArgumentException("Id заказа должен быть положительным числом.");
+            if (string.IsNullOrWhiteSpace(command.Status))
+                throw new ArgumentException("Статус оплаты обязателен (Pending / Success / Cancel).");
+
+            return await _mediator.Send(command);
         }
 
+        /// <summary>
+        /// Получить платёж по Id
+        /// </summary>
         [HttpGet("{id}")]
-        public async Task<ActionResult<Payment>> Get(int id)
+        public async Task<Payment?> Get(int id)
         {
-            var payment = await _mediator.Send(new UpdatePaymentStatusCommand(id, ""));
-            if (payment == null)
-                return NotFound();
+            if (id <= 0)
+                throw new ArgumentException("Id заказа должен быть положительным числом.");
 
-            return Ok(payment);
+            return await _mediator.Send(new GetPaymentByIdQuery(id));
         }
     }
 }
