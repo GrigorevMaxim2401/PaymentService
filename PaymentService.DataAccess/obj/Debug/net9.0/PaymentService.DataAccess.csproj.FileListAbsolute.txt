@@ -12,3 +12,4 @@ C:\_project\PaymentService\PaymentService.DataAccess\obj\Debug\net9.0\refint\Pay
 C:\_project\PaymentService\PaymentService.DataAccess\obj\Debug\net9.0\PaymentService.DataAccess.pdb
 C:\_project\PaymentService\PaymentService.DataAccess\obj\Debug\net9.0\PaymentService.DataAccess.genruntimeconfig.cache
 C:\_project\PaymentService\PaymentService.DataAccess\obj\Debug\net9.0\ref\PaymentService.DataAccess.dll
+C:\_project\PaymentService\PaymentService.DataAccess\obj\Debug\net9.0\PaymentService.DataAccess.sourcelink.json
