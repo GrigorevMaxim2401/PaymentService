@@ -1,4 +1,4 @@
-using MediatR;
+п»їusing MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PaymentService.DataAccess;
@@ -8,8 +8,8 @@ using PaymentServiceApi.Services;
 namespace PaymentServiceApi.UseCases
 {
     /// <summary>
-    /// Обработчик команды UpdatePaymentStatusCommand.
-    /// Создаёт новый платёж или обновляет существующий, сохраняет в БД и отправляет событие в Kafka.
+    /// РћР±СЂР°Р±РѕС‚С‡РёРє РєРѕРјР°РЅРґС‹ UpdatePaymentStatusCommand.
+    /// РЎРѕР·РґР°С‘С‚ РЅРѕРІС‹Р№ РїР»Р°С‚С‘Р¶ РёР»Рё РѕР±РЅРѕРІР»СЏРµС‚ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№, СЃРѕС…СЂР°РЅСЏРµС‚ РІ Р‘Р” Рё РѕС‚РїСЂР°РІР»СЏРµС‚ СЃРѕР±С‹С‚РёРµ РІ Kafka.
     /// </summary>
     public class UpdatePaymentStatusCommandHandler : IRequestHandler<UpdatePaymentStatusCommand, Payment>
     {
@@ -17,7 +17,7 @@ namespace PaymentServiceApi.UseCases
         private readonly ILogger<UpdatePaymentStatusCommandHandler> _logger;
         private readonly IKafkaProducerService _kafkaProducer;
         /// <summary>
-        /// Конструктор для внедрения зависимостей: DbContext, логгера и Kafka Producer.
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РґР»СЏ РІРЅРµРґСЂРµРЅРёСЏ Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№: DbContext, Р»РѕРіРіРµСЂР° Рё Kafka Producer.
         /// </summary>
         public UpdatePaymentStatusCommandHandler(IDbContext db, ILogger<UpdatePaymentStatusCommandHandler> logger, IKafkaProducerService kafkaProducer)
         {
@@ -26,24 +26,24 @@ namespace PaymentServiceApi.UseCases
             _kafkaProducer = kafkaProducer;
         }
         /// <summary>
-        /// Обработка команды: валидация входных данных, создание/обновление платежа, сохранение и публикация события.
+        /// РћР±СЂР°Р±РѕС‚РєР° РєРѕРјР°РЅРґС‹: РІР°Р»РёРґР°С†РёСЏ РІС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…, СЃРѕР·РґР°РЅРёРµ/РѕР±РЅРѕРІР»РµРЅРёРµ РїР»Р°С‚РµР¶Р°, СЃРѕС…СЂР°РЅРµРЅРёРµ Рё РїСѓР±Р»РёРєР°С†РёСЏ СЃРѕР±С‹С‚РёСЏ.
         /// </summary>
         public async Task<Payment> Handle(UpdatePaymentStatusCommand request, CancellationToken cancellationToken)
         {
-            // Валидация входных данных
+            // Р’Р°Р»РёРґР°С†РёСЏ РІС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…
             if (request == null)
-                throw new ArgumentNullException(nameof(request), "Данные запроса не могут быть пустыми.");
+                throw new ArgumentNullException(nameof(request), "Р”Р°РЅРЅС‹Рµ Р·Р°РїСЂРѕСЃР° РЅРµ РјРѕРіСѓС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹РјРё.");
             if (request.Id <= 0)
-                throw new ArgumentException("Id платежа должен быть больше 0.");
+                throw new ArgumentException("Id РїР»Р°С‚РµР¶Р° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0.");
             if (string.IsNullOrWhiteSpace(request.Status))
-                throw new ArgumentException("Статус платежа обязателен.");
+                throw new ArgumentException("РЎС‚Р°С‚СѓСЃ РїР»Р°С‚РµР¶Р° РѕР±СЏР·Р°С‚РµР»РµРЅ.");
 
-            // Поиск существующего платежа по Id
+            // РџРѕРёСЃРє СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРіРѕ РїР»Р°С‚РµР¶Р° РїРѕ Id
             var payment = await _db.Payments.FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
 
             if (payment == null)
             {
-                // Создание нового платежа, если он не найден
+                // РЎРѕР·РґР°РЅРёРµ РЅРѕРІРѕРіРѕ РїР»Р°С‚РµР¶Р°, РµСЃР»Рё РѕРЅ РЅРµ РЅР°Р№РґРµРЅ
                 payment = new Payment
                 {
                     Id = request.Id,
@@ -54,16 +54,16 @@ namespace PaymentServiceApi.UseCases
             }
             else
             {
-                // Обновление статуса существующего платежа
+                // РћР±РЅРѕРІР»РµРЅРёРµ СЃС‚Р°С‚СѓСЃР° СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРіРѕ РїР»Р°С‚РµР¶Р°
                 payment.Status = request.Status;
                 _db.Payments.Update(payment);
             }
 
             await _db.SaveChangesAsync(cancellationToken);
 
-            _logger.LogInformation("Статус оплаты для заказа ID={Id} установлен как {Status}", payment.Id, payment.Status);
+            _logger.LogInformation("РЎС‚Р°С‚СѓСЃ РѕРїР»Р°С‚С‹ РґР»СЏ Р·Р°РєР°Р·Р° ID={Id} СѓСЃС‚Р°РЅРѕРІР»РµРЅ РєР°Рє {Status}", payment.Id, payment.Status);
 
-            // Отправка события в Kafka через сервис
+            // РћС‚РїСЂР°РІРєР° СЃРѕР±С‹С‚РёСЏ РІ Kafka С‡РµСЂРµР· СЃРµСЂРІРёСЃ
             await _kafkaProducer.ProducePaymentStatusChangedAsync(new
             {
                 payment.Id,
@@ -71,7 +71,7 @@ namespace PaymentServiceApi.UseCases
                 payment.Status
             }, cancellationToken);
 
-            _logger.LogInformation("Отправлено событие PaymentStatusChanged в Kafka для заказа ID={Id}", payment.Id);
+            _logger.LogInformation("РћС‚РїСЂР°РІР»РµРЅРѕ СЃРѕР±С‹С‚РёРµ PaymentStatusChanged РІ Kafka РґР»СЏ Р·Р°РєР°Р·Р° ID={Id}", payment.Id);
 
             return payment;
         }

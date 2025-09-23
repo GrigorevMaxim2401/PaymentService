@@ -1,10 +1,10 @@
-using MediatR;
+п»їusing MediatR;
 using PaymentService.DataAccess.Models;
 
 namespace PaymentServiceApi.UseCases
 {
     /// <summary>
-    /// Запрос для получения платежа по его Id
+    /// Р—Р°РїСЂРѕСЃ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ РїР»Р°С‚РµР¶Р° РїРѕ РµРіРѕ Id
     /// </summary>
     public record GetPaymentByIdQuery(int Id) : IRequest<Payment?>;
 }

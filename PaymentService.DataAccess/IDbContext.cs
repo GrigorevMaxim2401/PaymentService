@@ -1,19 +1,19 @@
-using Microsoft.EntityFrameworkCore;
+п»їusing Microsoft.EntityFrameworkCore;
 using PaymentService.DataAccess.Models;
 
 namespace PaymentService.DataAccess
 {
     /// <summary>
-    /// Интерфейс для работы с контекстом базы данных PaymentService
+    /// РРЅС‚РµСЂС„РµР№СЃ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РєРѕРЅС‚РµРєСЃС‚РѕРј Р±Р°Р·С‹ РґР°РЅРЅС‹С… PaymentService
     /// </summary>
     public interface IDbContext
     {
         /// <summary>
-        /// Таблица платежей
+        /// РўР°Р±Р»РёС†Р° РїР»Р°С‚РµР¶РµР№
         /// </summary>
         DbSet<Payment> Payments { get; set; }
         /// <summary>
-        /// Сохраняет изменения в базе данных асинхронно
+        /// РЎРѕС…СЂР°РЅСЏРµС‚ РёР·РјРµРЅРµРЅРёСЏ РІ Р±Р°Р·Рµ РґР°РЅРЅС‹С… Р°СЃРёРЅС…СЂРѕРЅРЅРѕ
         /// </summary>
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }

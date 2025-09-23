@@ -1,4 +1,4 @@
-using MediatR;
+п»їusing MediatR;
 using Microsoft.EntityFrameworkCore;
 using PaymentService.DataAccess;
 using PaymentService.DataAccess.Models;
@@ -8,14 +8,14 @@ using PaymentServiceApi.Services;
 namespace PaymentServiceApi.UseCases
 {
     /// <summary>
-    /// Обработчик запроса для получения платежа по Id
+    /// РћР±СЂР°Р±РѕС‚С‡РёРє Р·Р°РїСЂРѕСЃР° РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ РїР»Р°С‚РµР¶Р° РїРѕ Id
     /// </summary>
     public class GetPaymentByIdQueryHandler : IRequestHandler<GetPaymentByIdQuery, Payment?>
     {
         private readonly IDbContext _db;
         private readonly ILogger<GetPaymentByIdQueryHandler> _logger;
         /// <summary>
-        /// Конструктор обработчика, принимает DbContext и логгер
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РѕР±СЂР°Р±РѕС‚С‡РёРєР°, РїСЂРёРЅРёРјР°РµС‚ DbContext Рё Р»РѕРіРіРµСЂ
         /// </summary>
         public GetPaymentByIdQueryHandler(IDbContext db, ILogger<GetPaymentByIdQueryHandler> logger)
         {
@@ -23,29 +23,29 @@ namespace PaymentServiceApi.UseCases
             _logger = logger;
         }
         /// <summary>
-        /// Обрабатывает запрос на получение платежа
+        /// РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ Р·Р°РїСЂРѕСЃ РЅР° РїРѕР»СѓС‡РµРЅРёРµ РїР»Р°С‚РµР¶Р°
         /// </summary>
         public async Task<Payment?> Handle(GetPaymentByIdQuery request, CancellationToken cancellationToken)
         {
-            // Валидация входных данных
+            // Р’Р°Р»РёРґР°С†РёСЏ РІС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…
             if (request == null)
-                throw new ArgumentNullException(nameof(request), "Запрос не может быть пустым.");
+                throw new ArgumentNullException(nameof(request), "Р—Р°РїСЂРѕСЃ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.");
             if (request.Id <= 0)
-                throw new ArgumentException("Id платежа должен быть больше 0.");
+                throw new ArgumentException("Id РїР»Р°С‚РµР¶Р° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0.");
 
-            // Получаем платёж по Id из базы данных
+            // РџРѕР»СѓС‡Р°РµРј РїР»Р°С‚С‘Р¶ РїРѕ Id РёР· Р±Р°Р·С‹ РґР°РЅРЅС‹С…
             var payment = await _db.Payments
                 .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
 
             if (payment == null)
             {
-                // Логируем предупреждение, если платёж не найден
-                _logger.LogWarning("Платёж с ID={Id} не найден", request.Id);
+                // Р›РѕРіРёСЂСѓРµРј РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ, РµСЃР»Рё РїР»Р°С‚С‘Р¶ РЅРµ РЅР°Р№РґРµРЅ
+                _logger.LogWarning("РџР»Р°С‚С‘Р¶ СЃ ID={Id} РЅРµ РЅР°Р№РґРµРЅ", request.Id);
             }
             else
             {
-                // Логируем информацию о найденном платеже
-                _logger.LogInformation("Получен платёж ID={Id}, статус={Status}", payment.Id, payment.Status);
+                // Р›РѕРіРёСЂСѓРµРј РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ РЅР°Р№РґРµРЅРЅРѕРј РїР»Р°С‚РµР¶Рµ
+                _logger.LogInformation("РџРѕР»СѓС‡РµРЅ РїР»Р°С‚С‘Р¶ ID={Id}, СЃС‚Р°С‚СѓСЃ={Status}", payment.Id, payment.Status);
             }
 
             return payment;

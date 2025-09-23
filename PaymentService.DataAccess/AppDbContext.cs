@@ -1,22 +1,22 @@
-using Microsoft.EntityFrameworkCore;
+п»їusing Microsoft.EntityFrameworkCore;
 using PaymentService.DataAccess.Models;
 using PaymentService.DataAccess.Configurations;
 
 namespace PaymentService.DataAccess
 {
     /// <summary>
-    /// Контекст базы данных для PaymentService, реализует интерфейс IDbContext
+    /// РљРѕРЅС‚РµРєСЃС‚ Р±Р°Р·С‹ РґР°РЅРЅС‹С… РґР»СЏ PaymentService, СЂРµР°Р»РёР·СѓРµС‚ РёРЅС‚РµСЂС„РµР№СЃ IDbContext
     /// </summary>
     public class AppDbContext : DbContext, IDbContext
     {
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
         /// <summary>
-        /// Таблица платежей
+        /// РўР°Р±Р»РёС†Р° РїР»Р°С‚РµР¶РµР№
         /// </summary>
-        public DbSet<Payment> Payments { get; set; } = null!; // required свойства
+        public DbSet<Payment> Payments { get; set; } = null!; // required СЃРІРѕР№СЃС‚РІР°
         /// <summary>
-        /// Применяем конфигурацию модели Payment
+        /// РџСЂРёРјРµРЅСЏРµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ РјРѕРґРµР»Рё Payment
         /// </summary>
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

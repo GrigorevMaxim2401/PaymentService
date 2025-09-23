@@ -1,20 +1,20 @@
-using Microsoft.EntityFrameworkCore;
+п»їusing Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PaymentService.DataAccess.Models;
 
 namespace PaymentService.DataAccess.Configurations
 {
     /// <summary>
-    /// Конфигурация модели Payment для Entity Framework Core
+    /// РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ РјРѕРґРµР»Рё Payment РґР»СЏ Entity Framework Core
     /// </summary>
     public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
     {
         public void Configure(EntityTypeBuilder<Payment> builder)
         {
             builder.ToTable("payments");
-            // Указываем первичный ключ
+            // РЈРєР°Р·С‹РІР°РµРј РїРµСЂРІРёС‡РЅС‹Р№ РєР»СЋС‡
             builder.HasKey(p => p.Id);
-            // Настраиваем свойства с ограничениями
+            // РќР°СЃС‚СЂР°РёРІР°РµРј СЃРІРѕР№СЃС‚РІР° СЃ РѕРіСЂР°РЅРёС‡РµРЅРёСЏРјРё
             builder.Property(p => p.Amount).IsRequired().HasColumnType("decimal(18,2)");
             builder.Property(p => p.Status).IsRequired().HasMaxLength(50);
         }

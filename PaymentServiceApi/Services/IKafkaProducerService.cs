@@ -1,44 +1,44 @@
-using Confluent.Kafka;
+п»їusing Confluent.Kafka;
 using System.Text.Json;
 
 namespace PaymentServiceApi.Services
 {
     /// <summary>
-    /// Сервис для отправки событий в Kafka о статусе платежа
+    /// РЎРµСЂРІРёСЃ РґР»СЏ РѕС‚РїСЂР°РІРєРё СЃРѕР±С‹С‚РёР№ РІ Kafka Рѕ СЃС‚Р°С‚СѓСЃРµ РїР»Р°С‚РµР¶Р°
     /// </summary>
     public interface IKafkaProducerService
     {
         /// <summary>
-        /// Отправляет сообщение о изменении статуса платежа в Kafka
+        /// РћС‚РїСЂР°РІР»СЏРµС‚ СЃРѕРѕР±С‰РµРЅРёРµ Рѕ РёР·РјРµРЅРµРЅРёРё СЃС‚Р°С‚СѓСЃР° РїР»Р°С‚РµР¶Р° РІ Kafka
         /// </summary>
         Task ProducePaymentStatusChangedAsync(object message, CancellationToken cancellationToken = default);
     }
     /// <summary>
-    /// Реализация Kafka Producer для PaymentService
+    /// Р РµР°Р»РёР·Р°С†РёСЏ Kafka Producer РґР»СЏ PaymentService
     /// </summary>
     public class KafkaProducerService : IKafkaProducerService, IDisposable
     {
         private readonly IProducer<Null, string> _producer;
         /// <summary>
-        /// Конструктор создаёт Kafka Producer с настройками сервера
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃРѕР·РґР°С‘С‚ Kafka Producer СЃ РЅР°СЃС‚СЂРѕР№РєР°РјРё СЃРµСЂРІРµСЂР°
         /// </summary>
         public KafkaProducerService()
         {
-            // Конфигурация Kafka Producer с указанием сервера
+            // РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ Kafka Producer СЃ СѓРєР°Р·Р°РЅРёРµРј СЃРµСЂРІРµСЂР°
             var config = new ProducerConfig { BootstrapServers = "localhost:9092" };
             _producer = new ProducerBuilder<Null, string>(config).Build();
         }
         /// <summary>
-        /// Сериализует объект и отправляет в топик "payment_status_changed"
+        /// РЎРµСЂРёР°Р»РёР·СѓРµС‚ РѕР±СЉРµРєС‚ Рё РѕС‚РїСЂР°РІР»СЏРµС‚ РІ С‚РѕРїРёРє "payment_status_changed"
         /// </summary>
         public async Task ProducePaymentStatusChangedAsync(object message, CancellationToken cancellationToken = default)
         {
-            // Сериализация сообщения в JSON и отправка в топик "payment_status_changed"
+            // РЎРµСЂРёР°Р»РёР·Р°С†РёСЏ СЃРѕРѕР±С‰РµРЅРёСЏ РІ JSON Рё РѕС‚РїСЂР°РІРєР° РІ С‚РѕРїРёРє "payment_status_changed"
             var json = JsonSerializer.Serialize(message);
             await _producer.ProduceAsync("payment_status_changed", new Message<Null, string> { Value = json }, cancellationToken);
         }
         /// <summary>
-        /// Освобождение ресурсов Kafka Producer
+        /// РћСЃРІРѕР±РѕР¶РґРµРЅРёРµ СЂРµСЃСѓСЂСЃРѕРІ Kafka Producer
         /// </summary>
         public void Dispose()
         {
